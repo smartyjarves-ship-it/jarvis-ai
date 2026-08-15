@@ -77,13 +77,8 @@
             margin-bottom: 15px;
             border: 1px solid #1a1a3e;
         }
-        .chat-box::-webkit-scrollbar {
-            width: 4px;
-        }
-        .chat-box::-webkit-scrollbar-thumb {
-            background: #00ffcc;
-            border-radius: 10px;
-        }
+        .chat-box::-webkit-scrollbar { width: 4px; }
+        .chat-box::-webkit-scrollbar-thumb { background: #00ffcc; border-radius: 10px; }
         .message {
             margin-bottom: 12px;
             padding: 12px 16px;
@@ -137,13 +132,8 @@
             cursor: pointer;
             transition: 0.3s;
         }
-        .input-area button:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 30px #00ffcc44;
-        }
-        .input-area button:active {
-            transform: scale(0.95);
-        }
+        .input-area button:hover { transform: scale(1.02); box-shadow: 0 0 30px #00ffcc44; }
+        .input-area button:active { transform: scale(0.95); }
         .voice-btn {
             padding: 14px 18px;
             border-radius: 50px;
@@ -154,20 +144,14 @@
             cursor: pointer;
             transition: 0.3s;
         }
-        .voice-btn:hover {
-            background: #1a2a3a;
-            border-color: #00ffcc;
-        }
+        .voice-btn:hover { background: #1a2a3a; border-color: #00ffcc; }
         .footer {
             text-align: center;
             margin-top: 15px;
             font-size: 12px;
             color: #444466;
         }
-        .footer a {
-            color: #00ffcc;
-            text-decoration: none;
-        }
+        .footer a { color: #00ffcc; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -177,12 +161,12 @@
             <div class="title">Smart Jarves</div>
             <div class="status">
                 <span class="dot"></span>
-                Active
+                <span id="statusText">Active</span>
             </div>
         </div>
 
         <div class="chat-box" id="chatBox">
-            <div class="message bot-msg">👋 Hello Sir! Main Smart Jarves hoon. Aap kaise hain?</div>
+            <div class="message bot-msg">👋 Hello Sir! Main Smart Jarves hoon. "Jarves" bolo, main active ho jaunga.</div>
         </div>
 
         <div class="input-area">
@@ -191,41 +175,173 @@
             <button class="voice-btn" id="voiceBtn" title="Click and speak">🎤</button>
         </div>
 
-        <div class="footer">
-            Made with ❤️ | <a href="#" target="_blank">GitHub</a>
-        </div>
+        <div class="footer">Made with ❤️ | Smart Jarves</div>
     </div>
 
     <script>
         const chatBox = document.getElementById('chatBox');
         const userInput = document.getElementById('userInput');
         const sendBtn = document.getElementById('sendBtn');
+        const statusText = document.getElementById('statusText');
+        const voiceBtn = document.getElementById('voiceBtn');
 
-        const responses = {
-            'hello': 'Hello Sir! Kaise hain aap?',
-            'hi': 'Hi! Kya help chahiye?',
-            'how are you': 'Main theek hoon Sir, aap kaise hain?',
-            'time': 'Time hai ' + new Date().toLocaleTimeString(),
-            'date': 'Aaj ki tareekh ' + new Date().toLocaleDateString(),
-            'whatsapp': 'Sir, WhatsApp open kar raha hoon. Message type karke send kar dein.',
-            'wifi on': 'WiFi on kar diya Sir!',
-            'wifi off': 'WiFi off kar diya Sir!',
-            'help': 'Commands: hello, time, date, whatsapp, wifi on/off, jarvis, bye',
-            'jarvis': 'Yes Sir! Main sun raha hoon.',
-            'bye': 'Allah Hafiz Sir!',
-            'thanks': 'Welcome Sir!'
-        };
+        // -------------------- REMINDER STORAGE --------------------
+        let reminders = [];
 
-        function getResponse(msg) {
-            const lower = msg.toLowerCase();
-            for (let key in responses) {
-                if (lower.includes(key)) {
-                    return responses[key];
-                }
-            }
-            return 'Sir, mujhe samajh nahi aaya. "help" type karein commands dekhne ke liye.';
+        // -------------------- TEXT TO SPEECH (MALE VOICE) --------------------
+        function speak(text) {
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ur-PK';
+            utterance.rate = 0.9;
+            utterance.pitch = 0.8;
+            
+            // MALE VOICE - zor se male voice dhoondho
+            const voices = window.speechSynthesis.getVoices();
+            const maleVoice = voices.find(v => 
+                v.lang === 'ur-PK' || 
+                v.lang === 'en-US' && v.name.toLowerCase().includes('male') ||
+                v.name.toLowerCase().includes('google uk') ||
+                v.name.toLowerCase().includes('samantha') === false // female ko ignore
+            );
+            if (maleVoice) utterance.voice = maleVoice;
+            window.speechSynthesis.speak(utterance);
         }
 
+        // -------------------- APP OPEN (URI SCHEME) --------------------
+        function openApp(appName) {
+            const appMap = {
+                'whatsapp': 'whatsapp://',
+                'instagram': 'instagram://',
+                'facebook': 'fb://',
+                'youtube': 'vnd.youtube://',
+                'twitter': 'twitter://',
+                'snapchat': 'snapchat://',
+                'tiktok': 'tiktok://',
+                'telegram': 'tg://',
+                'gmail': 'mailto:',
+                'chrome': 'googlechrome://',
+                'settings': 'app-settings:',
+                'camera': 'intent://camera',
+                'gallery': 'intent://gallery',
+                'calculator': 'calculator://',
+                'calendar': 'calendar://',
+                'maps': 'geo:0,0?q=',
+                'spotify': 'spotify://',
+                'netflix': 'netflix://',
+                'prime': 'primevideo://',
+                'whatsapp business': 'whatsapp://',
+                'play store': 'market://'
+            };
+
+            const lower = appName.toLowerCase();
+            for (let key in appMap) {
+                if (lower.includes(key)) {
+                    window.location.href = appMap[key];
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // -------------------- REMINDER SET --------------------
+        function setReminder(time, message) {
+            const now = new Date();
+            const [hours, minutes] = time.split(':').map(Number);
+            const target = new Date();
+            target.setHours(hours, minutes, 0, 0);
+            
+            if (target < now) {
+                target.setDate(target.getDate() + 1);
+            }
+            
+            const diff = target - now;
+            reminders.push({ time: target, message: message });
+            
+            setTimeout(() => {
+                speak(`Sir, reminder! ${message}`);
+                addMessage(`🔔 Reminder: ${message}`, 'bot');
+            }, diff);
+            
+            return true;
+        }
+
+        // -------------------- COMMANDS --------------------
+        function getResponse(msg) {
+            const lower = msg.toLowerCase();
+
+            // WAKE WORD
+            if (lower.includes('jarves')) {
+                return 'Sir! Main sun raha hoon. Kya hukm hai?';
+            }
+
+            // APP OPEN
+            const appList = ['whatsapp', 'instagram', 'facebook', 'youtube', 'twitter', 'snapchat', 'tiktok', 'telegram', 'gmail', 'chrome', 'settings', 'camera', 'gallery', 'calculator', 'calendar', 'maps', 'spotify', 'netflix', 'prime', 'play store'];
+            for (let app of appList) {
+                if (lower.includes(app)) {
+                    if (openApp(app)) {
+                        return `Sir, ${app} open kar raha hoon.`;
+                    } else {
+                        return `Sir, ${app} nahi mila.`;
+                    }
+                }
+            }
+
+            // REMINDER (example: "reminder 3:30 call mom")
+            if (lower.includes('reminder')) {
+                const parts = lower.split('reminder')[1].trim().split(' ');
+                const time = parts[0]; // e.g., "3:30"
+                const message = parts.slice(1).join(' ') || 'Reminder';
+                if (time.includes(':')) {
+                    setReminder(time, message);
+                    return `Sir, ${time} ka reminder set kar diya: "${message}"`;
+                } else {
+                    return 'Sir, time sahi se bolein. Jaise "reminder 3:30 call mom"';
+                }
+            }
+
+            // TIME
+            if (lower.includes('time')) {
+                return `Sir, time hai ${new Date().toLocaleTimeString()}`;
+            }
+
+            // DATE
+            if (lower.includes('date')) {
+                return `Sir, aaj ki tareekh ${new Date().toLocaleDateString()}`;
+            }
+
+            // HELP
+            if (lower.includes('help')) {
+                return `Commands: 
+- Jarves (wake up)
+- WhatsApp, Instagram, YouTube, etc. (open app)
+- Reminder 3:30 [message]
+- Time, Date
+- Google [query]
+- Bye`;
+            }
+
+            // GOOGLE SEARCH
+            if (lower.includes('google') || lower.includes('search')) {
+                const query = lower.replace('google', '').replace('search', '').trim();
+                if (query) {
+                    window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+                    return `Sir, Google par "${query}" search kar raha hoon.`;
+                }
+                return 'Sir, kya search karna hai?';
+            }
+
+            // BYE
+            if (lower.includes('bye') || lower.includes('exit')) {
+                return 'Allah Hafiz Sir!';
+            }
+
+            // DEFAULT
+            return 'Sir, mujhe samajh nahi aaya. "help" bolein commands ke liye.';
+        }
+
+        // -------------------- UI FUNCTIONS --------------------
         function addMessage(text, type) {
             const div = document.createElement('div');
             div.className = 'message ' + type + '-msg';
@@ -234,50 +350,85 @@
             chatBox.scrollTop = chatBox.scrollHeight;
         }
 
+        function processCommand(text) {
+            const lower = text.toLowerCase();
+            addMessage(text, 'user');
+
+            const reply = getResponse(text);
+            addMessage(reply, 'bot');
+            speak(reply);
+            
+            if (lower.includes('bye') || lower.includes('exit')) {
+                statusText.innerText = 'Sleeping...';
+            } else {
+                statusText.innerText = 'Active';
+            }
+        }
+
         function handleSend() {
             const text = userInput.value.trim();
             if (!text) return;
-            addMessage(text, 'user');
             userInput.value = '';
-            const response = getResponse(text);
-            setTimeout(() => addMessage(response, 'bot'), 300);
+            processCommand(text);
         }
 
         sendBtn.addEventListener('click', handleSend);
-        userInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') handleSend();
-        });
+        userInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSend(); });
 
-        const voiceBtn = document.getElementById('voiceBtn');
+        // -------------------- VOICE INPUT --------------------
         let recognition = null;
         if ('webkitSpeechRecognition' in window) {
             recognition = new webkitSpeechRecognition();
-            recognition.lang = 'en-US';
+            recognition.lang = 'ur-PK';
             recognition.continuous = false;
             recognition.interimResults = false;
-            voiceBtn.addEventListener('click', function() {
+            recognition.maxAlternatives = 1;
+
+            voiceBtn.addEventListener('click', () => {
+                if (recognition && recognition.started) {
+                    recognition.stop();
+                }
                 recognition.start();
                 voiceBtn.textContent = '⏺';
                 voiceBtn.style.borderColor = '#ff4444';
+                statusText.innerText = 'Listening...';
             });
-            recognition.onresult = function(event) {
+
+            recognition.onresult = (event) => {
                 const transcript = event.results[0][0].transcript;
                 userInput.value = transcript;
-                handleSend();
                 voiceBtn.textContent = '🎤';
                 voiceBtn.style.borderColor = '#1a1a3e';
+                processCommand(transcript);
             };
-            recognition.onerror = function() {
+
+            recognition.onerror = (event) => {
                 voiceBtn.textContent = '🎤';
                 voiceBtn.style.borderColor = '#1a1a3e';
+                statusText.innerText = 'Error, try again';
+                if (event.error === 'not-allowed') {
+                    alert('Sir, microphone permission deni paregi.');
+                }
             };
-            recognition.onend = function() {
+
+            recognition.onend = () => {
                 voiceBtn.textContent = '🎤';
                 voiceBtn.style.borderColor = '#1a1a3e';
+                if (statusText.innerText !== 'Sleeping...') {
+                    statusText.innerText = 'Active';
+                }
             };
         } else {
             voiceBtn.style.opacity = '0.3';
             voiceBtn.title = 'Voice not supported in this browser';
+        }
+
+        // -------------------- VOICES LOAD (Chrome fix) --------------------
+        if (window.speechSynthesis) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
         }
     </script>
 </body>
