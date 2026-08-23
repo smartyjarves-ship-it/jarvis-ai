@@ -1,395 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
-<title>JARVES V11</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>JARVES</title>
 
 <style>
-
-*{
-    box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
-    margin:0;
-    min-height:100vh;
-    background:#02070d;
-    color:#00eaff;
-    font-family:Arial,sans-serif;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
+margin:0;
+min-height:100vh;
+background:#02070d;
+color:#00eaff;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
 }
 
 .container{
-    width:94%;
-    max-width:520px;
-    min-height:90vh;
-
-    padding:22px;
-
-    text-align:center;
-
-    border:1px solid #00eaff;
-    border-radius:26px;
-
-    background:
-    linear-gradient(
-        145deg,
-        #07131d,
-        #020910
-    );
-
-    box-shadow:
-    0 0 20px #00eaff55,
-    inset 0 0 25px #00eaff11;
+width:94%;
+max-width:520px;
+min-height:90vh;
+padding:22px;
+text-align:center;
+border:1px solid #00eaff;
+border-radius:26px;
+background:linear-gradient(145deg,#07131d,#020910);
+box-shadow:0 0 20px #00eaff55,inset 0 0 25px #00eaff11;
 }
 
 h1{
-    margin:5px 0;
-
-    font-size:38px;
-
-    letter-spacing:4px;
-
-    text-shadow:
-    0 0 18px #00eaff;
+margin:5px 0;
+font-size:38px;
+letter-spacing:4px;
+text-shadow:0 0 18px #00eaff;
 }
 
 .subtitle{
-    font-size:12px;
-
-    color:#73dfe8;
-
-    letter-spacing:2px;
+font-size:12px;
+color:#73dfe8;
+letter-spacing:2px;
 }
 
 #status{
-    margin:14px 0;
-
-    color:#a5ffff;
-
-    min-height:20px;
+margin:14px 0;
+min-height:20px;
+color:#a5ffff;
 }
 
 .reactor{
-    width:190px;
-    height:190px;
-
-    margin:20px auto;
-
-    border:8px solid #00eaff;
-
-    border-top-color:transparent;
-
-    border-bottom-color:#006b7a;
-
-    border-radius:50%;
-
-    display:flex;
-
-    align-items:center;
-    justify-content:center;
-
-    box-shadow:
-    0 0 20px #00eaff,
-    0 0 55px #00eaff33;
-
-    animation:
-    spin 4s linear infinite;
+width:190px;
+height:190px;
+margin:20px auto;
+border:8px solid #00eaff;
+border-top-color:transparent;
+border-bottom-color:#006b7a;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 0 20px #00eaff,0 0 55px #00eaff33;
+animation:spin 4s linear infinite;
 }
 
 .core{
-    width:92px;
-    height:92px;
-
-    border-radius:50%;
-
-    background:#00eaff;
-
-    box-shadow:
-    0 0 20px #00eaff,
-    0 0 55px #00eaff,
-    0 0 90px #00eaff66;
-
-    animation:
-    pulse 1.5s infinite;
+width:92px;
+height:92px;
+border-radius:50%;
+background:#00eaff;
+box-shadow:0 0 20px #00eaff,0 0 55px #00eaff,0 0 90px #00eaff66;
+animation:pulse 1.5s infinite;
 }
 
 @keyframes spin{
-
-    from{
-        transform:rotate(0deg);
-    }
-
-    to{
-        transform:rotate(360deg);
-    }
-
+from{transform:rotate(0deg)}
+to{transform:rotate(360deg)}
 }
 
 @keyframes pulse{
-
-    0%,100%{
-        transform:scale(.9);
-    }
-
-    50%{
-        transform:scale(1);
-    }
-
+0%,100%{transform:scale(.9)}
+50%{transform:scale(1)}
 }
 
 button{
-
-    width:92%;
-
-    padding:16px;
-
-    margin:7px;
-
-    border:1px solid #00eaff;
-
-    border-radius:16px;
-
-    background:#06131c;
-
-    color:#00eaff;
-
-    font-size:17px;
-
-    box-shadow:
-    0 0 10px #00eaff22;
+width:92%;
+padding:16px;
+margin:7px;
+border:1px solid #00eaff;
+border-radius:16px;
+background:#06131c;
+color:#00eaff;
+font-size:17px;
+box-shadow:0 0 10px #00eaff22;
 }
 
 button:active{
+background:#00eaff;
+color:#001018;
+}
 
-    background:#00eaff;
-
-    color:#001018;
+button:disabled{
+opacity:.5;
 }
 
 #output{
-
-    height:180px;
-
-    overflow-y:auto;
-
-    margin-top:18px;
-
-    padding:14px;
-
-    border:1px solid #00eaff44;
-
-    border-radius:16px;
-
-    text-align:left;
-
-    background:#020910;
+height:190px;
+overflow-y:auto;
+margin-top:18px;
+padding:14px;
+border:1px solid #00eaff44;
+border-radius:16px;
+text-align:left;
+background:#020910;
 }
 
 .you{
-
-    color:#ffffff;
-
-    margin:9px 0;
+color:#fff;
+margin:9px 0;
 }
 
 .jarves{
-
-    color:#00eaff;
-
-    margin:9px 0;
+color:#00eaff;
+margin:9px 0;
 }
 
 .error{
-
-    color:#ff7777;
-
-    margin:9px 0;
+color:#ff7777;
+margin:9px 0;
 }
-
 </style>
-
 </head>
-
 
 <body>
 
-
 <div class="container">
 
-    <h1>JARVES</h1>
+<h1>JARVES</h1>
 
-    <div class="subtitle">
-        PERSONAL AI ASSISTANT • V11
-    </div>
+<div class="subtitle">
+PERSONAL AI ASSISTANT • V12
+</div>
 
-    <div id="status">
-        System Ready
-    </div>
+<div id="status">
+System Ready
+</div>
 
+<div class="reactor">
+<div class="core"></div>
+</div>
 
-    <div class="reactor">
+<button id="talkBtn" onclick="talkToJarves()">
+🎙️ Talk to Jarves
+</button>
 
-        <div class="core"></div>
+<button onclick="wakeJarves()">
+⚡ Wake Jarves
+</button>
 
-    </div>
-
-
-    <button
-        id="talkButton"
-        onclick="talkToJarves()">
-
-        🎙️ Talk to Jarves
-
-    </button>
-
-
-    <button
-        onclick="wakeJarves()">
-
-        ⚡ Wake Jarves
-
-    </button>
-
-
-    <div id="output">
-
-        <div class="jarves">
-            Jarves: Yes Sir, I am ready.
-        </div>
-
-    </div>
+<div id="output">
+<div class="jarves">
+Jarves: Yes Sir, I am ready.
+</div>
+</div>
 
 </div>
 
-
-
 <script>
 
-
 /* =====================================================
-   JARVES V11
+   JARVES V12
    ===================================================== */
 
-
-let recognition = null;
-
-let listening = false;
-
-let speaking = false;
+let recognition=null;
+let listening=false;
+let voices=[];
 
 
 /* =====================================================
-   VOICE SYSTEM
+   LOAD VOICES
    ===================================================== */
 
+function loadVoices(){
 
-function getVoices(){
+try{
+voices=window.speechSynthesis.getVoices();
+}catch(e){
+voices=[];
+}
 
-    try{
+}
 
-        return window
-            .speechSynthesis
-            .getVoices();
+loadVoices();
 
-    }catch(error){
+if(window.speechSynthesis){
 
-        return [];
-
-    }
+window.speechSynthesis.onvoiceschanged=function(){
+loadVoices();
+};
 
 }
 
 
+/* =====================================================
+   FIND MALE VOICE
+   ===================================================== */
+
 function getMaleVoice(){
 
-    const voices = getVoices();
+loadVoices();
 
+if(!voices.length){
+return null;
+}
 
-    if(!voices.length){
+const preferred=[
+"Microsoft David",
+"Microsoft Mark",
+"Google US English Male",
+"Google UK English Male",
+"David",
+"Mark",
+"Daniel",
+"George",
+"Alex"
+];
 
-        return null;
+for(const name of preferred){
 
-    }
+const v=voices.find(
+voice =>
+voice.name
+.toLowerCase()
+.includes(name.toLowerCase())
+);
 
+if(v){
+return v;
+}
 
-    /*
-       Preferred male voices.
-    */
+}
 
-    const preferred = [
+/*
+Avoid obvious female voices.
+*/
 
-        "Microsoft David",
+const male=voices.find(
+voice =>
+/^en/i.test(voice.lang) &&
+!/female|zira|samantha|victoria|karen|susan/i
+.test(voice.name)
+);
 
-        "Microsoft Mark",
-
-        "Google US English",
-
-        "Google UK English Male",
-
-        "David",
-
-        "Mark",
-
-        "Daniel",
-
-        "George",
-
-        "Alex"
-
-    ];
-
-
-    for(
-        const name of preferred
-    ){
-
-        const voice =
-            voices.find(
-                v =>
-                v.name
-                .toLowerCase()
-                .includes(
-                    name.toLowerCase()
-                )
-            );
-
-
-        if(voice){
-
-            return voice;
-
-        }
-
-    }
-
-
-    /*
-       Try to avoid obvious female voices.
-    */
-
-    const possibleMale =
-        voices.find(
-            v =>
-
-            /en/i.test(v.lang)
-
-            &&
-
-            !/female|zira|samantha|victoria|karen|susan/i
-            .test(v.name)
-        );
-
-
-    return possibleMale || voices[0];
+return male || voices[0];
 
 }
 
@@ -398,348 +262,183 @@ function getMaleVoice(){
    SPEAK
    ===================================================== */
 
-
 function speak(text){
 
-    if(
-        !window.speechSynthesis
-    ){
+if(!("speechSynthesis" in window)){
+return;
+}
 
-        return;
+try{
 
-    }
+window.speechSynthesis.cancel();
 
+const msg=
+new SpeechSynthesisUtterance(text);
 
-    try{
+msg.lang="en-US";
+msg.rate=0.88;
+msg.pitch=0.72;
+msg.volume=1;
 
-        window
-        .speechSynthesis
-        .cancel();
+const voice=getMaleVoice();
 
+if(voice){
+msg.voice=voice;
+}
 
-        const message =
-            new SpeechSynthesisUtterance(
-                text
-            );
+window.speechSynthesis.speak(msg);
 
+}catch(e){
 
-        message.lang =
-            "en-US";
+console.log("Speech error:",e);
 
-
-        /*
-           Male-style voice settings.
-        */
-
-        message.rate =
-            0.88;
-
-
-        message.pitch =
-            0.72;
-
-
-        message.volume =
-            1;
-
-
-        const voice =
-            getMaleVoice();
-
-
-        if(voice){
-
-            message.voice =
-                voice;
-
-        }
-
-
-        speaking = true;
-
-
-        message.onend =
-        function(){
-
-            speaking = false;
-
-        };
-
-
-        message.onerror =
-        function(){
-
-            speaking = false;
-
-        };
-
-
-        window
-        .speechSynthesis
-        .speak(message);
-
-
-    }catch(error){
-
-        speaking = false;
-
-        console.log(
-            "Speech error:",
-            error
-        );
-
-    }
+}
 
 }
 
 
 /* =====================================================
-   ADD MESSAGE
+   MESSAGE
    ===================================================== */
 
+function addMessage(type,text){
 
-function addMessage(
-    type,
-    text
-){
+const output=
+document.getElementById("output");
 
-    const output =
-        document.getElementById(
-            "output"
-        );
+const div=
+document.createElement("div");
 
+div.className=type;
 
-    const message =
-        document.createElement(
-            "div"
-        );
+if(type==="you"){
+div.innerText="You: "+text;
+}
+else if(type==="jarves"){
+div.innerText="Jarves: "+text;
+}
+else{
+div.innerText=text;
+}
 
+output.appendChild(div);
 
-    message.className =
-        type;
-
-
-    if(type === "you"){
-
-        message.innerText =
-            "You: " + text;
-
-    }
-
-    else if(
-        type === "jarves"
-    ){
-
-        message.innerText =
-            "Jarves: " + text;
-
-    }
-
-    else{
-
-        message.innerText =
-            text;
-
-    }
-
-
-    output.appendChild(
-        message
-    );
-
-
-    output.scrollTop =
-        output.scrollHeight;
+output.scrollTop=output.scrollHeight;
 
 }
 
 
 /* =====================================================
-   JARVES REPLY
+   REPLY
    ===================================================== */
-
 
 function reply(text){
 
-    addMessage(
-        "jarves",
-        text
-    );
+addMessage("jarves",text);
 
-
-    /*
-       Small delay so Chrome
-       doesn't mix recognition
-       and speech.
-    */
-
-    setTimeout(
-        function(){
-
-            speak(text);
-
-        },
-        250
-    );
+setTimeout(function(){
+speak(text);
+},150);
 
 }
 
 
 /* =====================================================
-   WAKE JARVES
+   WAKE
    ===================================================== */
-
 
 function wakeJarves(){
 
-    reply(
-        "Yes Sir. Jarves is online."
-    );
+reply(
+"Yes Sir. Jarves is online."
+);
 
 }
 
 
 /* =====================================================
-   CLEAN TEXT
+   CLEAN COMMAND
    ===================================================== */
-
 
 function clean(text){
 
-    return text
-
-        .toLowerCase()
-
-        .replace(
-            /[.,!?]/g,
-            " "
-        )
-
-        .replace(
-            /\s+/g,
-            " "
-        )
-
-        .trim();
+return text
+.toLowerCase()
+.replace(/[.,!?]/g," ")
+.replace(/\s+/g," ")
+.trim();
 
 }
 
 
 /* =====================================================
-   CHECK COMMAND
+   MATCH
    ===================================================== */
 
+function has(text,list){
 
-function has(
-    text,
-    words
-){
+for(const word of list){
 
-    for(
-        const word of words
-    ){
+if(text.includes(word)){
+return true;
+}
 
-        if(
-            text.includes(word)
-        ){
+}
 
-            return true;
-
-        }
-
-    }
-
-
-    return false;
+return false;
 
 }
 
 
 /* =====================================================
-   OPEN NEW TAB
+   OPEN WEBSITE
    ===================================================== */
 
+function openWebsite(url,name){
 
-function openWebsite(
-    url,
-    name
-){
+try{
 
-    /*
-       IMPORTANT:
+const newTab=
+window.open(url,"_blank");
 
-       Do NOT redirect the current
-       JARVES page.
+if(newTab){
 
-       Try a new Chrome tab.
-    */
+addMessage(
+"jarves",
+name+" khol raha hoon Sir."
+);
 
+setTimeout(function(){
 
-    let newTab = null;
+speak(
+name+" khol raha hoon Sir."
+);
 
+},100);
 
-    try{
+}else{
 
-        newTab =
-            window.open(
-                url,
-                "_blank"
-            );
+addMessage(
+"error",
+"Sir, Chrome ne new tab block kar diya."
+);
 
-    }catch(error){
+speak(
+"Sir, Chrome has blocked the new tab."
+);
 
-        newTab = null;
+}
 
-    }
+}catch(e){
 
+addMessage(
+"error",
+"Sir, website open nahi ho saki."
+);
 
-    if(newTab){
+console.log(e);
 
-        addMessage(
-            "jarves",
-            name +
-            " khol raha hoon Sir."
-        );
-
-
-        setTimeout(
-            function(){
-
-                speak(
-                    name +
-                    " khol raha hoon Sir."
-                );
-
-            },
-            150
-        );
-
-
-        return;
-
-    }
-
-
-    /*
-       Chrome blocked the popup.
-    */
-
-    addMessage(
-        "error",
-        "Sir, Chrome ne new tab block kar diya."
-    );
-
-
-    setTimeout(
-        function(){
-
-            speak(
-                "Sir, Chrome has blocked the new tab."
-            );
-
-        },
-        150
-    );
+}
 
 }
 
@@ -748,37 +447,26 @@ function openWebsite(
    GOOGLE SEARCH
    ===================================================== */
 
+function googleSearch(query){
 
-function googleSearch(
-    query
-){
+if(!query){
 
-    if(
-        !query ||
-        query.trim() === ""
-    ){
+reply(
+"Sir, kya search karna hai?"
+);
 
-        reply(
-            "Sir, kya search karna hai?"
-        );
+return;
 
-        return;
+}
 
-    }
+const url=
+"https://www.google.com/search?q="+
+encodeURIComponent(query);
 
-
-    const url =
-        "https://www.google.com/search?q=" +
-
-        encodeURIComponent(
-            query
-        );
-
-
-    openWebsite(
-        url,
-        "Google search"
-    );
+openWebsite(
+url,
+"Google search"
+);
 
 }
 
@@ -787,82 +475,48 @@ function googleSearch(
    EXTRACT SEARCH
    ===================================================== */
 
+function extractSearch(text){
 
-function extractSearch(
-    text
-){
+let q=text;
 
-    let query =
-        text;
+const words=[
 
+"google par",
+"google pe",
+"google per",
+"google mein",
+"google me",
 
-    const removeWords = [
+"search karo",
+"search kar",
+"search",
 
-        "google par",
+"dhoondo",
+"dhundo",
+"dhundho",
 
-        "google pe",
+"khojo",
 
-        "google mein",
+"talash karo",
+"talash kar",
+"talash",
 
-        "google me",
+"please",
+"sir",
+"jarves",
+"jarvis"
 
-        "google per",
+];
 
-        "google py",
+for(const word of words){
 
-        "search karo",
+q=q.replace(word,"");
 
-        "search kar",
+}
 
-        "search",
-
-        "dhoondo",
-
-        "dhundo",
-
-        "dhundho",
-
-        "khojo",
-
-        "talash karo",
-
-        "talash kar",
-
-        "talash",
-
-        "please",
-
-        "sir",
-
-        "jarves",
-
-        "jarvis"
-
-    ];
-
-
-    for(
-        const word
-        of removeWords
-    ){
-
-        query =
-            query.replace(
-                word,
-                ""
-            );
-
-    }
-
-
-    return query
-
-        .replace(
-            /\s+/g,
-            " "
-        )
-
-        .trim();
+return q
+.replace(/\s+/g," ")
+.trim();
 
 }
 
@@ -871,795 +525,527 @@ function extractSearch(
    MICROPHONE
    ===================================================== */
 
-
 function talkToJarves(){
 
-    /*
-       Don't start a second
-       recognition session.
-    */
-
-    if(listening){
-
-        return;
-
-    }
-
-
-    const SpeechRecognition =
-
-        window.SpeechRecognition ||
-
-        window.webkitSpeechRecognition;
-
-
-    if(
-        !SpeechRecognition
-    ){
-
-        addMessage(
-            "error",
-            "Sir, is Chrome mein voice recognition available nahi hai."
-        );
-
-        return;
-
-    }
-
-
-    /*
-       Stop Jarves speaking
-       before listening.
-    */
-
-    try{
-
-        window
-        .speechSynthesis
-        .cancel();
-
-    }catch(error){}
-
-
-    speaking = false;
-
-
-    recognition =
-        new SpeechRecognition();
-
-
-    /*
-       English recognition is
-       normally better for Roman Urdu.
-    */
-
-    recognition.lang =
-        "en-US";
-
-
-    recognition.continuous =
-        false;
-
-
-    recognition.interimResults =
-        false;
-
-
-    recognition.maxAlternatives =
-        1;
-
-
-    recognition.onstart =
-    function(){
-
-        listening =
-            true;
-
-
-        document
-        .getElementById(
-            "status"
-        )
-        .innerText =
-            "Listening Sir...";
-
-    };
-
-
-    recognition.onresult =
-    function(event){
-
-        listening =
-            false;
-
-
-        const text =
-            event
-            .results[0][0]
-            .transcript;
-
-
-        addMessage(
-            "you",
-            text
-        );
-
-
-        document
-        .getElementById(
-            "status"
-        )
-        .innerText =
-            "Processing...";
-
-
-        /*
-           Wait for Chrome to
-           finish recognition.
-        */
-
-        setTimeout(
-            function(){
-
-                processCommand(
-                    text
-                );
-
-            },
-            300
-        );
-
-    };
-
-
-    recognition.onerror =
-    function(event){
-
-        listening =
-            false;
-
-
-        document
-        .getElementById(
-            "status"
-        )
-        .innerText =
-            "System Ready";
-
-
-        if(
-            event.error ===
-            "not-allowed"
-        ){
-
-            addMessage(
-                "error",
-                "Sir, microphone permission allow karein."
-            );
-
-        }
-
-        else if(
-            event.error ===
-            "no-speech"
-        ){
-
-            addMessage(
-                "error",
-                "Sir, mujhe aap ki awaaz nahi mili."
-            );
-
-        }
-
-        else if(
-            event.error ===
-            "aborted"
-        ){
-
-            /*
-               Ignore normal
-               Chrome abort.
-            */
-
-        }
-
-        else{
-
-            addMessage(
-                "error",
-                "Voice error: " +
-                event.error
-            );
-
-        }
-
-    };
-
-
-    recognition.onend =
-    function(){
-
-        listening =
-            false;
-
-
-        document
-        .getElementById(
-            "status"
-        )
-        .innerText =
-            "System Ready";
-
-    };
-
-
-    try{
-
-        recognition.start();
-
-    }catch(error){
-
-        listening =
-            false;
-
-        console.log(
-            "Recognition:",
-            error
-        );
-
-    }
-
+if(listening){
+return;
 }
 
-
-/* =====================================================
-   COMMAND ENGINE
-   ===================================================== */
-
-
-function processCommand(
-    original
-){
-
-    const command =
-        clean(
-            original
-        );
-
-
-    /* ---------------------------------
-       GREETING
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "hello",
-                "hi",
-                "hey",
-                "salam",
-                "assalamualaikum",
-                "aoa"
-            ]
-        )
-    ){
-
-        reply(
-            "Wa Alaikum Assalam Sir. How can I help you?"
-        );
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       JARVES
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "jarves",
-                "jarvis"
-            ]
-        )
-    ){
-
-        reply(
-            "Yes Sir. I am listening."
-        );
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       WHO ARE YOU
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "who are you",
-                "what is your name",
-                "your name",
-                "tum kon ho",
-                "ap kon ho",
-                "aap kon ho",
-                "naam kya hai",
-                "ap ka naam"
-            ]
-        )
-    ){
-
-        reply(
-            "I am Jarves, your personal AI assistant."
-        );
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       HOW ARE YOU
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "how are you",
-                "kaise ho",
-                "kese ho",
-                "kaisay ho"
-            ]
-        )
-    ){
-
-        reply(
-            "I am fully operational Sir."
-        );
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       YOUTUBE
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "youtube",
-                "you tube"
-            ]
-        )
-    ){
-
-        openWebsite(
-            "https://www.youtube.com/",
-            "YouTube"
-        );
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       WHATSAPP
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "whatsapp",
-                "what's app",
-                "whats app",
-                "whatsup"
-            ]
-        )
-    ){
-
-        openWebsite(
-            "https://web.whatsapp.com/",
-            "WhatsApp Web"
-        );
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       FACEBOOK
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "facebook",
-                "facebook kholo",
-                "facebook khol"
-            ]
-        )
-    ){
-
-        openWebsite(
-            "https://www.facebook.com/",
-            "Facebook"
-        );
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       INSTAGRAM
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "instagram",
-                "instagram kholo",
-                "instagram khol"
-            ]
-        )
-    ){
-
-        openWebsite(
-            "https://www.instagram.com/",
-            "Instagram"
-        );
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       GOOGLE SEARCH
-       --------------------------------- */
-
-
-    if(
-
-        command.includes(
-            "search"
-        )
-
-        ||
-
-        command.includes(
-            "dhoondo"
-        )
-
-        ||
-
-        command.includes(
-            "dhundo"
-        )
-
-        ||
-
-        command.includes(
-            "dhundho"
-        )
-
-        ||
-
-        command.includes(
-            "khojo"
-        )
-
-        ||
-
-        command.includes(
-            "talash"
-        )
-
-    ){
-
-        const query =
-            extractSearch(
-                command
-            );
-
-
-        googleSearch(
-            query
-        );
-
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       GOOGLE
-       --------------------------------- */
-
-
-    if(
-
-        command ===
-        "google"
-
-        ||
-
-        command.includes(
-            "google kholo"
-        )
-
-        ||
-
-        command.includes(
-            "google khol"
-        )
-
-        ||
-
-        command.includes(
-            "google open"
-        )
-
-        ||
-
-        command.includes(
-            "open google"
-        )
-
-    ){
-
-        openWebsite(
-            "https://www.google.com/",
-            "Google"
-        );
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       TIME
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "time batao",
-                "what time",
-                "kitne baje",
-                "kitne bajay",
-                "waqt batao",
-                "abhi time kya hai"
-            ]
-        )
-    ){
-
-        const time =
-            new Date()
-            .toLocaleTimeString(
-                "en-US",
-                {
-                    hour:
-                        "numeric",
-
-                    minute:
-                        "2-digit"
-                }
-            );
-
-
-        reply(
-            "Sir, abhi " +
-            time +
-            " hai."
-        );
-
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       DATE
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "date batao",
-                "aaj ki date",
-                "aj ki date",
-                "today date"
-            ]
-        )
-    ){
-
-        const date =
-            new Date()
-            .toLocaleDateString(
-                "en-US",
-                {
-                    weekday:
-                        "long",
-
-                    year:
-                        "numeric",
-
-                    month:
-                        "long",
-
-                    day:
-                        "numeric"
-                }
-            );
-
-
-        reply(
-            "Sir, aaj " +
-            date +
-            " hai."
-        );
-
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       THANKS
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "thank you",
-                "thanks",
-                "shukriya"
-            ]
-        )
-    ){
-
-        reply(
-            "You're welcome Sir."
-        );
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       STOP
-       --------------------------------- */
-
-
-    if(
-        has(
-            command,
-            [
-                "stop speaking",
-                "chup ho jao",
-                "bas karo",
-                "band karo"
-            ]
-        )
-    ){
-
-        try{
-
-            window
-            .speechSynthesis
-            .cancel();
-
-        }catch(error){}
-
-
-        addMessage(
-            "jarves",
-            "Okay Sir."
-        );
-
-
-        return;
-
-    }
-
-
-    /* ---------------------------------
-       UNKNOWN COMMAND
-       --------------------------------- */
-
-
-    reply(
-        "Sir, maine suna: " +
-        original
-    );
-
-}
-
-
-/* =====================================================
-   LOAD VOICES
-   ===================================================== */
-
-
-if(
-    window.speechSynthesis
-){
-
-    window
-    .speechSynthesis
-    .onvoiceschanged =
-    function(){
-
-        window
-        .speechSynthesis
-        .getVoices();
-
-    };
-
-}
-
-
-window.addEventListener(
-    "load",
-    function(){
-
-        setTimeout(
-            function(){
-
-                if(
-                    window.speechSynthesis
-                ){
-
-                    window
-                    .speechSynthesis
-                    .getVoices();
-
-                }
-
-            },
-            500
-        );
-
-    }
+const SpeechRecognition=
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if(!SpeechRecognition){
+
+addMessage(
+"error",
+"Sir, is browser mein voice recognition available nahi hai."
 );
 
+return;
+
+}
+
+
+/*
+Stop any previous speech.
+*/
+
+try{
+window.speechSynthesis.cancel();
+}catch(e){}
+
+
+recognition=
+new SpeechRecognition();
+
+recognition.lang="en-US";
+recognition.continuous=false;
+recognition.interimResults=false;
+recognition.maxAlternatives=1;
+
+
+recognition.onstart=function(){
+
+listening=true;
+
+document.getElementById("status")
+.innerText="Listening Sir...";
+
+document.getElementById("talkBtn")
+.disabled=true;
+
+};
+
+
+recognition.onresult=function(event){
+
+listening=false;
+
+const text=
+event.results[0][0].transcript;
+
+addMessage(
+"you",
+text
+);
+
+document.getElementById("status")
+.innerText="Processing...";
+
+setTimeout(function(){
+
+processCommand(text);
+
+},200);
+
+};
+
+
+recognition.onerror=function(event){
+
+listening=false;
+
+document.getElementById("talkBtn")
+.disabled=false;
+
+document.getElementById("status")
+.innerText="System Ready";
+
+
+if(event.error==="not-allowed"){
+
+addMessage(
+"error",
+"Sir, microphone permission allow karein."
+);
+
+speak(
+"Sir, please allow microphone permission."
+);
+
+}
+
+else if(event.error==="no-speech"){
+
+addMessage(
+"error",
+"Sir, mujhe aap ki awaaz nahi mili."
+);
+
+}
+
+else if(event.error==="network"){
+
+addMessage(
+"error",
+"Voice service network error."
+);
+
+}
+
+else if(event.error!=="aborted"){
+
+addMessage(
+"error",
+"Voice error: "+event.error
+);
+
+}
+
+};
+
+
+recognition.onend=function(){
+
+listening=false;
+
+document.getElementById("talkBtn")
+.disabled=false;
+
+document.getElementById("status")
+.innerText="System Ready";
+
+};
+
+
+try{
+
+recognition.start();
+
+}catch(e){
+
+listening=false;
+
+document.getElementById("talkBtn")
+.disabled=false;
+
+console.log(e);
+
+}
+
+}
+
+
+/* =====================================================
+   COMMAND PROCESSOR
+   ===================================================== */
+
+function processCommand(original){
+
+const command=
+clean(original);
+
+
+/* GREETING */
+
+if(has(command,[
+
+"hello",
+"hi",
+"hey",
+"salam",
+"assalamualaikum",
+"aoa"
+
+])){
+
+reply(
+"Wa Alaikum Assalam Sir. How can I help you?"
+);
+
+return;
+
+}
+
+
+/* JARVES */
+
+if(has(command,[
+
+"jarves",
+"jarvis"
+
+])){
+
+reply(
+"Yes Sir. I am listening."
+);
+
+return;
+
+}
+
+
+/* NAME */
+
+if(has(command,[
+
+"who are you",
+"what is your name",
+"your name",
+"tum kon ho",
+"ap kon ho",
+"aap kon ho",
+"naam kya hai",
+"ap ka naam"
+
+])){
+
+reply(
+"I am Jarves, your personal AI assistant."
+);
+
+return;
+
+}
+
+
+/* HOW ARE YOU */
+
+if(has(command,[
+
+"how are you",
+"kaise ho",
+"kese ho",
+"kaisay ho"
+
+])){
+
+reply(
+"I am fully operational Sir."
+);
+
+return;
+
+}
+
+
+/* YOUTUBE */
+
+if(has(command,[
+
+"youtube",
+"you tube"
+
+])){
+
+openWebsite(
+"https://www.youtube.com/",
+"YouTube"
+);
+
+return;
+
+}
+
+
+/* WHATSAPP */
+
+if(has(command,[
+
+"whatsapp",
+"what's app",
+"whats app",
+"whatsup"
+
+])){
+
+openWebsite(
+"https://web.whatsapp.com/",
+"WhatsApp Web"
+);
+
+return;
+
+}
+
+
+/* FACEBOOK */
+
+if(has(command,[
+
+"facebook"
+
+])){
+
+openWebsite(
+"https://www.facebook.com/",
+"Facebook"
+);
+
+return;
+
+}
+
+
+/* INSTAGRAM */
+
+if(has(command,[
+
+"instagram"
+
+])){
+
+openWebsite(
+"https://www.instagram.com/",
+"Instagram"
+);
+
+return;
+
+}
+
+
+/* GOOGLE SEARCH */
+
+if(
+
+command.includes("search") ||
+
+command.includes("dhoondo") ||
+
+command.includes("dhundo") ||
+
+command.includes("dhundho") ||
+
+command.includes("khojo") ||
+
+command.includes("talash")
+
+){
+
+const query=
+extractSearch(command);
+
+googleSearch(query);
+
+return;
+
+}
+
+
+/* GOOGLE */
+
+if(
+
+command==="google" ||
+
+command.includes("google kholo") ||
+
+command.includes("google khol") ||
+
+command.includes("google open") ||
+
+command.includes("open google")
+
+){
+
+openWebsite(
+"https://www.google.com/",
+"Google"
+);
+
+return;
+
+}
+
+
+/* TIME */
+
+if(has(command,[
+
+"time batao",
+"what time",
+"kitne baje",
+"kitne bajay",
+"waqt batao",
+"abhi time kya hai"
+
+])){
+
+const time=
+new Date().toLocaleTimeString(
+"en-US",
+{
+hour:"numeric",
+minute:"2-digit"
+}
+);
+
+reply(
+"Sir, abhi "+time+" hai."
+);
+
+return;
+
+}
+
+
+/* DATE */
+
+if(has(command,[
+
+"date batao",
+"aaj ki date",
+"aj ki date",
+"today date"
+
+])){
+
+const date=
+new Date().toLocaleDateString(
+"en-US",
+{
+weekday:"long",
+year:"numeric",
+month:"long",
+day:"numeric"
+}
+);
+
+reply(
+"Sir, aaj "+date+" hai."
+);
+
+return;
+
+}
+
+
+/* THANKS */
+
+if(has(command,[
+
+"thank you",
+"thanks",
+"shukriya"
+
+])){
+
+reply(
+"You're welcome Sir."
+);
+
+return;
+
+}
+
+
+/* STOP */
+
+if(has(command,[
+
+"stop",
+"stop speaking",
+"bas karo",
+"chup ho jao"
+
+])){
+
+try{
+
+window.speechSynthesis.cancel();
+
+}catch(e){}
+
+addMessage(
+"jarves",
+"Okay Sir."
+);
+
+return;
+
+}
+
+
+/* UNKNOWN */
+
+reply(
+"Sir, maine suna: "+original
+);
+
+}
+
+
+/* =====================================================
+   INITIALIZE
+   ===================================================== */
+
+window.addEventListener(
+"load",
+function(){
+
+document.getElementById("status")
+.innerText="System Ready";
+
+setTimeout(function(){
+
+loadVoices();
+
+},500);
+
+});
 
 </script>
 
